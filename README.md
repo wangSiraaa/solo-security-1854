@@ -9,7 +9,8 @@
 - 掉电后从原子写入的持久 JSON / JSONL 日志继续；
 - 按机器号解释最后到底启动了第五代、第六代，还是已停用；
 - 三个逻辑班次后的第五代统一停用；
-- 同一起点的“一直健康”和“首次成功后又失败”回放。
+- 同一起点的“一直健康”和“首次成功后又失败”回放；
+- 东馆读件台降回旧版后的馆际隔离交接试办：真机摘要/生效审批能力矩阵、共享读头去重、两套并行与一套串行切班排程、厅方签名后领取单，以及重开台账后的持卷追踪。
 
 ## 先给结论：什么时候可以烧掉回旧版的桥？
 
@@ -42,10 +43,11 @@
 它会：
 
 1. 重新生成示例第六代包和批准摘要；
-2. 运行 8 个单元测试；
+2. 运行全部 20 个单元测试（含 12 个馆际交接规则测试）；
 3. 实际执行验收脚本并改写 `records/acceptance-demo.md`；
 4. 用三台模拟机重放两种未来和一个提前烧桥反事实；
-5. 生成 `records/summary.md`。
+5. 运行东馆馆际交接试办并改写 `records/handover-pilot.md`；
+6. 生成 `records/summary.md`。
 
 只跑测试：
 
@@ -188,6 +190,47 @@ python3 -m museum_update --state-dir /tmp/museum-lab operate M2 \
 ```
 
 机器已停用、最近开机失败/被阻止，或当前代次已被班点策略禁止时，操作会被拒绝。
+
+## 馆际交接试办
+
+新增的 `museum_update.handover` 把双槽真机回执原则延伸到东馆读件台降回旧版后的隔离柜交接。输入样例是 [`inputs/handover-east-hall.json`](inputs/handover-east-hall.json)，完整叙事回放由 [`scripts/run_handover_pilot.py`](scripts/run_handover_pilot.py) 生成到 [`records/handover-pilot.md`](records/handover-pilot.md)。
+
+```bash
+# 逐台输出端口、真机证、生效审批和可接时段
+PYTHONPATH=. python3 -m museum_update.handover \
+  matrix --fixture inputs/handover-east-hall.json --at-beat 0
+
+# 跑完整交接/回退/共享读头冲突/老卷新证重开追踪，并改写记录
+PYTHONPATH=. python3 scripts/run_handover_pilot.py
+
+# 只跑交接规则测试
+PYTHONPATH=. python3 -m unittest tests.test_handover -v
+
+# 重开某次持久台账，追出历史拍点谁持有哪件
+PYTHONPATH=. python3 -m museum_update.handover \
+  --state-dir state/handover-pilot/05-b-one-set-replay trace
+
+# 校验保护连续性、厅方签名和领取单
+PYTHONPATH=. python3 -m museum_update.handover \
+  --state-dir state/handover-pilot/05-b-one-set-replay \
+  verify REQ-CUSTODY-REPLAY
+```
+
+规则与本次选择：
+
+1. **能力只认真机证据**：`read_summaries` 中某项 `pass` 必须能追溯到同一机器的合格开机回执，并且该功能在当前拍有 `effective` 审批；旧功能单只进入 `legacy_function_orders` 作旧单交班依据。
+2. **预置组件不提前入岗**：已安装但 `activated=false` 的组件不能产生现岗能力。
+3. **按物理资源计数**：两台机器引用同一 `physical_device_id`/同一支读头时只算一台验卷设备；相同 `material_no` 但物理设备不同不会被自动合并。
+4. **签名后才开领取单**：`sign_hall()` 生成 HMAC 厅方签名；`issue_pickup_orders()` 必须验证签名，并要求实件已真正递入、身份许可、封签许可、凭证已验证。
+5. **保护不得有空隙**：保护会话在作业事件前原子落盘；`verify_protection_continuity()` 检查同一请求的保护区间连续、锁事件存在，且所有作业都在保护区间内。
+6. **本次验收选 Method B**：只锁定一套已证实互补工具，先完成老件，再用同一条连续保护会话切到新班；未交新件暂存。Method A（两套物理不相交工具短时并行）也已实现为 `plan_parallel_two_sets()`，并由测试验证缺第二套或资源相交时必须候办/阻止。
+
+样例记录中的关键时刻：
+
+- 最简甲乙互补交接：第 `0–8` 拍完成，第 8 拍开出领取单。
+- 乙真实回退失去封签：原 `SET-BASE-JIA-YI` 计划被阻止；改候第 6 拍起有真机证的 `BEI`，第 11 拍交付。
+- 甲乙共用同一支读头且两项必须同时做：第 `[6,8)` 拍资源重叠，计划阻止，不签名、不开单。
+- Method B 两套工具齐备案例仍只占用 `SET-BASE-JIA-YI`，新件领取时刻为第 12 拍；只够一套的老卷/新证回放为第 11 拍，重开台账可按拍重建持有人。
 
 ## 掉电恢复
 

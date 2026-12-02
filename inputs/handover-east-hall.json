@@ -1,0 +1,559 @@
+{
+  "schema": "museum-handover-fixture/v1",
+  "site": "东馆读件台",
+  "title": "东馆读件台降回旧版后的馆际隔离交接试办",
+  "horizon_beats": 32,
+  "beat_minutes": 1,
+  "functions": {
+    "bibliography_read": {
+      "label": "验书目",
+      "reader_role": "bibliography_read"
+    },
+    "seal_check": {
+      "label": "核借件封签",
+      "reader_role": "seal_check"
+    }
+  },
+  "machines": [
+    {
+      "id": "JIA",
+      "label": "甲台",
+      "position": "东馆读件台 A 位",
+      "port": "tcp://10.31.8.11:8443",
+      "serial": "DONG-JIA-0001",
+      "current_version": "reader-service-v6.2",
+      "runtime_state": "active",
+      "boot_receipt": {
+        "receipt_id": "R-JIA-BOOT-0001",
+        "slot": "b",
+        "generation": 6,
+        "result": "pass",
+        "observed_beat": 0,
+        "note": "双槽非现役 b 槽实机启动并回执合格"
+      },
+      "current_summary_id": "SUM-JIA-BIB-01",
+      "read_summaries": [
+        {
+          "id": "SUM-JIA-BIB-01",
+          "observed_beat": 0,
+          "source_receipt_id": "R-JIA-BOOT-0001",
+          "findings": {
+            "bibliography_read": {
+              "result": "pass",
+              "probe": "catalog-title-index",
+              "detail": "实机读回书目摘要 12,842 条"
+            },
+            "seal_check": {
+              "result": "not-proven",
+              "probe": "loan-seal-reader",
+              "detail": "甲台没有封签读头的真机证据"
+            }
+          }
+        }
+      ],
+      "approvals": [
+        {
+          "id": "APR-EH-JIA-BIB-202612",
+          "function": "bibliography_read",
+          "status": "effective",
+          "from_beat": 0,
+          "to_beat": 24,
+          "approver": "厅馆功能审批席",
+          "note": "当前正在生效的书目审批"
+        }
+      ],
+      "legacy_function_orders": [
+        {
+          "id": "OLD-FUNC-JIA-BIB-202611",
+          "function": "bibliography_read",
+          "replaced_by": "APR-EH-JIA-BIB-202612",
+          "note": "旧机未换前的功能单，只作旧单交班依据，不作现岗能力"
+        }
+      ],
+      "preset_components": [
+        {
+          "id": "PRESET-JIA-SEAL-01",
+          "function": "seal_check",
+          "installed": true,
+          "activated": false,
+          "activation_receipt_id": null,
+          "note": "预置封签组件未起用，不能提前加入现岗"
+        }
+      ],
+      "reader_ids": ["RD-JIA-BIB"],
+      "work_position_ids": ["WP-JIA"],
+      "windows": [
+        {"start": 0, "end": 24, "label": "东馆维护可接时段"}
+      ]
+    },
+    {
+      "id": "YI",
+      "label": "乙台",
+      "position": "东馆读件台 B 位",
+      "port": "tcp://10.31.8.12:8443",
+      "serial": "DONG-YI-0002",
+      "current_version": "reader-service-v6.2",
+      "runtime_state": "active",
+      "boot_receipt": {
+        "receipt_id": "R-YI-BOOT-0002",
+        "slot": "b",
+        "generation": 6,
+        "result": "pass",
+        "observed_beat": 0,
+        "note": "乙台第六代实机启动并回执合格"
+      },
+      "current_summary_id": "SUM-YI-SEAL-01",
+      "read_summaries": [
+        {
+          "id": "SUM-YI-SEAL-01",
+          "observed_beat": 0,
+          "source_receipt_id": "R-YI-BOOT-0002",
+          "findings": {
+            "bibliography_read": {
+              "result": "not-proven",
+              "probe": "catalog-title-index",
+              "detail": "乙台未取得书目功能真机证据"
+            },
+            "seal_check": {
+              "result": "pass",
+              "probe": "loan-seal-reader",
+              "detail": "实机读回借件封签 341 枚，封签状态可判"
+            }
+          }
+        }
+      ],
+      "approvals": [
+        {
+          "id": "APR-EH-YI-SEAL-202612",
+          "function": "seal_check",
+          "status": "effective",
+          "from_beat": 0,
+          "to_beat": 24,
+          "approver": "厅馆功能审批席",
+          "note": "当前正在生效的封签审批"
+        }
+      ],
+      "legacy_function_orders": [
+        {
+          "id": "OLD-FUNC-YI-SEAL-202611",
+          "function": "seal_check",
+          "replaced_by": "APR-EH-YI-SEAL-202612",
+          "note": "旧功能单不能替代本次真机证"
+        }
+      ],
+      "preset_components": [
+        {
+          "id": "PRESET-YI-BIB-01",
+          "function": "bibliography_read",
+          "installed": true,
+          "activated": false,
+          "activation_receipt_id": null,
+          "note": "预置书目组件未起用"
+        }
+      ],
+      "reader_ids": ["RD-YI-SEAL"],
+      "work_position_ids": ["WP-YI"],
+      "windows": [
+        {"start": 0, "end": 24, "label": "东馆维护可接时段"}
+      ]
+    },
+    {
+      "id": "GUI",
+      "label": "隔离柜受保护共用台",
+      "position": "东馆隔离保全柜 G 共用工位",
+      "port": "tcp://10.31.9.10:8443",
+      "serial": "ISOL-GUI-0001",
+      "current_version": "isolation-console-v6",
+      "runtime_state": "active",
+      "boot_receipt": {
+        "receipt_id": "R-GUI-BOOT-0003",
+        "slot": "b",
+        "generation": 6,
+        "result": "pass",
+        "observed_beat": 0,
+        "note": "隔离保全台双槽装件及开机回执的现有验证机"
+      },
+      "current_summary_id": "SUM-GUI-ALL-01",
+      "read_summaries": [
+        {
+          "id": "SUM-GUI-ALL-01",
+          "observed_beat": 0,
+          "source_receipt_id": "R-GUI-BOOT-0003",
+          "findings": {
+            "bibliography_read": {
+              "result": "pass",
+              "probe": "catalog-title-index",
+              "detail": "共用台书目读头自检合格"
+            },
+            "seal_check": {
+              "result": "pass",
+              "probe": "loan-seal-reader",
+              "detail": "共用台封签读头自检合格"
+            }
+          }
+        }
+      ],
+      "approvals": [
+        {
+          "id": "APR-GUI-BIB-202612",
+          "function": "bibliography_read",
+          "status": "effective",
+          "from_beat": 0,
+          "to_beat": 32,
+          "approver": "厅馆功能审批席"
+        },
+        {
+          "id": "APR-GUI-SEAL-202612",
+          "function": "seal_check",
+          "status": "effective",
+          "from_beat": 0,
+          "to_beat": 32,
+          "approver": "厅馆功能审批席"
+        }
+      ],
+      "legacy_function_orders": [],
+      "preset_components": [],
+      "reader_ids": ["RD-GUI-BIB", "RD-GUI-SEAL"],
+      "work_position_ids": ["WP-GUI"],
+      "windows": [
+        {"start": 0, "end": 32, "label": "隔离柜维护窗口"}
+      ]
+    },
+    {
+      "id": "DING",
+      "label": "馆际交接第二套并行台",
+      "position": "东馆隔离柜 D 并行工位",
+      "port": "tcp://10.31.9.20:8443",
+      "serial": "ISOL-DING-0004",
+      "current_version": "isolation-console-v6",
+      "runtime_state": "active",
+      "boot_receipt": {
+        "receipt_id": "R-DING-BOOT-0004",
+        "slot": "b",
+        "generation": 6,
+        "result": "pass",
+        "observed_beat": 0,
+        "note": "第二套可同时运行隔离工具的实机"
+      },
+      "current_summary_id": "SUM-DING-ALL-01",
+      "read_summaries": [
+        {
+          "id": "SUM-DING-ALL-01",
+          "observed_beat": 0,
+          "source_receipt_id": "R-DING-BOOT-0004",
+          "findings": {
+            "bibliography_read": {
+              "result": "pass",
+              "probe": "catalog-title-index",
+              "detail": "第二套书目读头合格"
+            },
+            "seal_check": {
+              "result": "pass",
+              "probe": "loan-seal-reader",
+              "detail": "第二套封签读头合格"
+            }
+          }
+        }
+      ],
+      "approvals": [
+        {
+          "id": "APR-DING-BIB-202612",
+          "function": "bibliography_read",
+          "status": "effective",
+          "from_beat": 0,
+          "to_beat": 32,
+          "approver": "馆际交接审批席"
+        },
+        {
+          "id": "APR-DING-SEAL-202612",
+          "function": "seal_check",
+          "status": "effective",
+          "from_beat": 0,
+          "to_beat": 32,
+          "approver": "馆际交接审批席"
+        }
+      ],
+      "legacy_function_orders": [],
+      "preset_components": [],
+      "reader_ids": ["RD-DING-BIB", "RD-DING-SEAL"],
+      "work_position_ids": ["WP-DING"],
+      "windows": [
+        {"start": 0, "end": 32, "label": "第二套工具窗口"}
+      ]
+    },
+    {
+      "id": "BEI",
+      "label": "备用封签机",
+      "position": "领卷部门备用工作位 WP-SPARE-SEAL",
+      "port": "tcp://10.31.8.31:8443",
+      "serial": "DONG-BEI-0003",
+      "current_version": "reader-service-v6.2",
+      "runtime_state": "active",
+      "boot_receipt": {
+        "receipt_id": "R-BEI-BOOT-0005",
+        "slot": "b",
+        "generation": 6,
+        "result": "pass",
+        "observed_beat": 6,
+        "note": "乙台回退期间才完成备用机真机启动"
+      },
+      "current_summary_id": "SUM-BEI-SEAL-01",
+      "read_summaries": [
+        {
+          "id": "SUM-BEI-SEAL-01",
+          "observed_beat": 6,
+          "source_receipt_id": "R-BEI-BOOT-0005",
+          "findings": {
+            "seal_check": {
+              "result": "pass",
+              "probe": "loan-seal-reader",
+              "detail": "备用机封签读头在第 6 拍经真机验证"
+            }
+          }
+        }
+      ],
+      "approvals": [
+        {
+          "id": "APR-BEI-SEAL-202612",
+          "function": "seal_check",
+          "status": "effective",
+          "from_beat": 6,
+          "to_beat": 32,
+          "approver": "厅馆功能审批席"
+        }
+      ],
+      "legacy_function_orders": [],
+      "preset_components": [],
+      "reader_ids": ["RD-BEI-SEAL"],
+      "work_position_ids": ["WP-SPARE-SEAL"],
+      "windows": [
+        {"start": 6, "end": 32, "label": "备用机第 6 拍起可接"}
+      ]
+    }
+  ],
+  "readers": [
+    {
+      "id": "RD-JIA-BIB",
+      "material_no": "MAT-BIB-HEAD-JIA",
+      "function": "bibliography_read",
+      "physical_device_id": "DEV-JIA-BIB-HEAD",
+      "capacity": 1,
+      "note": "甲台专用书目读头"
+    },
+    {
+      "id": "RD-YI-SEAL",
+      "material_no": "MAT-SEAL-HEAD-YI",
+      "function": "seal_check",
+      "physical_device_id": "DEV-YI-SEAL-HEAD",
+      "capacity": 1,
+      "note": "乙台专用封签读头"
+    },
+    {
+      "id": "RD-GUI-BIB",
+      "material_no": "MAT-BIB-HEAD-GUI",
+      "function": "bibliography_read",
+      "physical_device_id": "DEV-GUI-BIB-HEAD",
+      "capacity": 1
+    },
+    {
+      "id": "RD-GUI-SEAL",
+      "material_no": "MAT-SEAL-HEAD-GUI",
+      "function": "seal_check",
+      "physical_device_id": "DEV-GUI-SEAL-HEAD",
+      "capacity": 1
+    },
+    {
+      "id": "RD-DING-BIB",
+      "material_no": "MAT-BIB-HEAD-DING",
+      "function": "bibliography_read",
+      "physical_device_id": "DEV-DING-BIB-HEAD",
+      "capacity": 1
+    },
+    {
+      "id": "RD-DING-SEAL",
+      "material_no": "MAT-SEAL-HEAD-DING",
+      "function": "seal_check",
+      "physical_device_id": "DEV-DING-SEAL-HEAD",
+      "capacity": 1
+    },
+    {
+      "id": "RD-BEI-SEAL",
+      "material_no": "MAT-SEAL-HEAD-BEI",
+      "function": "seal_check",
+      "physical_device_id": "DEV-BEI-SEAL-HEAD",
+      "capacity": 1
+    }
+  ],
+  "work_positions": [
+    {"id": "WP-JIA", "label": "甲台工作位", "capacity": 1, "backup": false},
+    {"id": "WP-YI", "label": "乙台工作位", "capacity": 1, "backup": false},
+    {"id": "WP-GUI", "label": "隔离柜受保护共用工作位", "capacity": 1, "backup": false, "protected": true},
+    {"id": "WP-DING", "label": "第二套并行工作位", "capacity": 1, "backup": false},
+    {"id": "WP-SPARE-SEAL", "label": "备用封签工作位", "capacity": 1, "backup": true},
+    {"id": "WP-SPARE-GUI", "label": "备用隔离工作位", "capacity": 1, "backup": true}
+  ],
+  "device_shares": [
+    {
+      "physical_device_id": "DEV-JIA-BIB-HEAD",
+      "reader_ids": ["RD-JIA-BIB"],
+      "machine_ids": ["JIA"],
+      "shared": false
+    },
+    {
+      "physical_device_id": "DEV-YI-SEAL-HEAD",
+      "reader_ids": ["RD-YI-SEAL"],
+      "machine_ids": ["YI"],
+      "shared": false
+    }
+  ],
+  "tool_sets": [
+    {
+      "id": "SET-BASE-JIA-YI",
+      "name": "甲乙分布式一套互补用具",
+      "description": "甲台书目读头与乙台封签读头组成一套互不挤占的可办用具；不是两台共享一支读头。",
+      "role_bindings": {
+        "bibliography_read": {
+          "machine_id": "JIA",
+          "reader_id": "RD-JIA-BIB",
+          "work_position_id": "WP-JIA"
+        },
+        "seal_check": {
+          "machine_id": "YI",
+          "reader_id": "RD-YI-SEAL",
+          "work_position_id": "WP-YI"
+        }
+      }
+    },
+    {
+      "id": "SET-GUI",
+      "name": "隔离柜受保护共用一套",
+      "description": "同一受保护共用台内的书目、封签两支独立读头。",
+      "role_bindings": {
+        "bibliography_read": {
+          "machine_id": "GUI",
+          "reader_id": "RD-GUI-BIB",
+          "work_position_id": "WP-GUI"
+        },
+        "seal_check": {
+          "machine_id": "GUI",
+          "reader_id": "RD-GUI-SEAL",
+          "work_position_id": "WP-GUI"
+        }
+      }
+    },
+    {
+      "id": "SET-DING",
+      "name": "馆际交接第二套并行工具",
+      "description": "与 SET-GUI 物理资源完全不相交的第二套工具。",
+      "role_bindings": {
+        "bibliography_read": {
+          "machine_id": "DING",
+          "reader_id": "RD-DING-BIB",
+          "work_position_id": "WP-DING"
+        },
+        "seal_check": {
+          "machine_id": "DING",
+          "reader_id": "RD-DING-SEAL",
+          "work_position_id": "WP-DING"
+        }
+      }
+    },
+    {
+      "id": "SET-JIA-BEI-WAIT",
+      "name": "甲书目加备用封签的候接套",
+      "description": "乙台真实回退失去封签能力后，同一请求改候第 6 拍起经真机证明的 BEI 封签设备。",
+      "role_bindings": {
+        "bibliography_read": {
+          "machine_id": "JIA",
+          "reader_id": "RD-JIA-BIB",
+          "work_position_id": "WP-JIA"
+        },
+        "seal_check": {
+          "machine_id": "BEI",
+          "reader_id": "RD-BEI-SEAL",
+          "work_position_id": "WP-SPARE-SEAL"
+        }
+      }
+    }
+  ],
+  "credentials": [
+    {
+      "id": "CRED-ORIG-OLD-1",
+      "type": "original_ownership",
+      "owner": "西馆旧交班席-林",
+      "verified": true,
+      "observed_beat": -2,
+      "proof": "旧卷原归属凭证 ORIG-OWN-OLD-0001"
+    },
+    {
+      "id": "CRED-ORIG-OLD-2",
+      "type": "original_ownership",
+      "owner": "西馆旧交班席-周",
+      "verified": true,
+      "observed_beat": -2,
+      "proof": "旧卷原归属凭证 ORIG-OWN-OLD-0002"
+    },
+    {
+      "id": "CRED-NEW-ARRIVE-1",
+      "type": "new_transfer_credential",
+      "owner": "领卷部门-馆际交接登记处",
+      "verified": true,
+      "arrived_beat": 4,
+      "proof": "刚来的新证 NEW-CRED-ARRIVAL-0001"
+    }
+  ],
+  "volumes": [
+    {
+      "id": "VOL-OLD-1",
+      "title": "旧交班未签收老卷一",
+      "kind": "old",
+      "credential_id": "CRED-ORIG-OLD-1",
+      "initial_holder": "OLD-SHIFT-LIN",
+      "identity_permitted": true,
+      "seal_permitted": true,
+      "physically_received": true
+    },
+    {
+      "id": "VOL-OLD-2",
+      "title": "旧交班未签收老卷二",
+      "kind": "old",
+      "credential_id": "CRED-ORIG-OLD-2",
+      "initial_holder": "OLD-SHIFT-ZHOU",
+      "identity_permitted": true,
+      "seal_permitted": true,
+      "physically_received": true
+    },
+    {
+      "id": "VOL-NEW-1",
+      "title": "新证随入馆际卷一",
+      "kind": "new",
+      "credential_id": "CRED-NEW-ARRIVE-1",
+      "initial_holder": "LENDING-INTAKE",
+      "identity_permitted": true,
+      "seal_permitted": true,
+      "physically_received": true,
+      "credential_available_beat": 4
+    },
+    {
+      "id": "VOL-NEW-2",
+      "title": "新证随入馆际卷二",
+      "kind": "new",
+      "credential_id": "CRED-NEW-ARRIVE-1",
+      "initial_holder": "LENDING-INTAKE",
+      "identity_permitted": true,
+      "seal_permitted": true,
+      "physically_received": true,
+      "credential_available_beat": 4
+    },
+    {
+      "id": "VOL-SIMPLE-1",
+      "title": "最简单交接测试卷",
+      "kind": "pilot",
+      "credential_id": "CRED-NEW-ARRIVE-1",
+      "initial_holder": "LENDING-INTAKE",
+      "identity_permitted": true,
+      "seal_permitted": true,
+      "physically_received": true
+    }
+  ]
+}
